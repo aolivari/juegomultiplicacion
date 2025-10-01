@@ -1,42 +1,256 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* Game Container */
+.game-container {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(180deg, #000428 0%, #004e92 100%);
+  color: white;
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Header */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid #00ff00;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.score, .lives, .level {
+  color: #00ff00;
+  text-shadow: 0 0 10px #00ff00;
+}
+
+/* Math Section */
+.math-section {
   text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  border-bottom: 2px solid #00ff00;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.math-section h3 {
+  margin: 0 0 15px 0;
+  color: #ffff00;
+  text-shadow: 0 0 10px #ffff00;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.math-problem {
+  font-size: 24px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.math-problem input {
+  padding: 10px;
+  font-size: 20px;
+  border: 2px solid #00ff00;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  text-align: center;
+  width: 100px;
 }
 
-.card {
-  padding: 2em;
+.math-problem input.correct {
+  border-color: #00ff00;
+  box-shadow: 0 0 15px #00ff00;
+  background: rgba(0, 255, 0, 0.1);
 }
 
-.read-the-docs {
+.math-problem button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background: #00ff00;
+  color: black;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.math-problem button:hover:not(:disabled) {
+  background: #00cc00;
+  transform: scale(1.05);
+}
+
+.math-problem button:disabled {
+  background: #666;
+  cursor: not-allowed;
+}
+
+.laser-status {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Game Area */
+.game-area {
+  position: relative;
+  height: calc(100vh - 250px);
+  width: 800px;
+  margin: 0 auto;
+  border: 2px solid #00ff00;
+  background: rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+/* Ship */
+.ship {
+  position: absolute;
+  font-size: 40px;
+  transition: left 0.1s ease;
+  filter: drop-shadow(0 0 10px #00ff00);
+  z-index: 10;
+}
+
+/* Asteroids */
+.asteroid {
+  position: absolute;
+  font-size: 30px;
+  border-radius: 50%;
+  animation: rotate 2s linear infinite;
+  filter: drop-shadow(0 0 5px #ff6600);
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Lasers */
+.laser {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(to top, #00ff00, #ffffff);
+  border-radius: 4px;
+  box-shadow: 0 0 15px #00ff00;
+  animation: laser-glow 0.1s infinite alternate;
+}
+
+@keyframes laser-glow {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+/* Game Over */
+.game-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.9);
+  border: 3px solid #ff0000;
+  border-radius: 15px;
+  padding: 40px;
+  text-align: center;
+  z-index: 100;
+}
+
+.game-over h2 {
+  color: #ff0000;
+  margin: 0 0 20px 0;
+  font-size: 36px;
+  text-shadow: 0 0 15px #ff0000;
+}
+
+.game-over p {
+  font-size: 20px;
+  margin: 15px 0;
+  color: #ffff00;
+}
+
+.game-over button {
+  padding: 15px 30px;
+  font-size: 20px;
+  background: #00ff00;
+  color: black;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.game-over button:hover {
+  background: #00cc00;
+  transform: scale(1.1);
+}
+
+/* Controls */
+.controls {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
   color: #888;
+  font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .game-area {
+    width: 95%;
+  }
+  
+  .game-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .math-problem {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .math-problem input {
+    width: 150px;
+  }
+}
+
+/* Animations for hits and effects */
+@keyframes explosion {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.explosion {
+  animation: explosion 0.3s ease-out;
+}
+
+/* Stars background effect */
+.game-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: move-stars 20s linear infinite;
+  z-index: 1;
+}
+
+@keyframes move-stars {
+  from { transform: translateY(-100px); }
+  to { transform: translateY(100vh); }
 }
